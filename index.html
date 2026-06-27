@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project Car Build & Profit Calculator</title>
+    
+    <!-- 1. GOOGLE ADSENSE CODE PLACEHOLDER (CRITICAL FOR VERIFICATION) -->
+    <!-- Replace the entire line below with your actual code from your AdSense Dashboard! -->
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script>
+
+    <style>
+        /* Modern CSS Architecture & Design Tokens */
+        :root {
+            --bg-dark: #0f172a;
+            --card-bg: #1e293b;
+            --input-bg: #0b0f19;
+            --accent-blue: #3b82f6;
+            --accent-blue-hover: #2563eb;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --success: #10b981;
+            --danger: #ef4444;
+            --border-color: #334155;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: center;
+            padding: 24px 16px;
+        }
+
+        main {
+            width: 100%;
+            max-width: 520px;
+            margin-top: auto;
+            margin-bottom: auto;
+        }
+
+        .calc-card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 32px;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.4), 0 10px 10px -5px rgba(0, 0, 0, 0.4);
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 28px;
+        }
+
+        h1 {
+            font-size: 1.5rem;
+            font-weight: 800;
+            letter-spacing: -0.025em;
+            color: var(--text-main);
+            margin-bottom: 6px;
+        }
+
+        .subtitle {
+            font-size: 0.875rem;
+            color: var(--text-muted);
+        }
+
+        .domain-badge {
+            display: inline-block;
+            background-color: rgba(59, 130, 246, 0.1);
+            color: var(--accent-blue);
+            padding: 4px 10px;
+            border-radius: 9999px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            margin-top: 8px;
+            border: 1px solid rgba(59, 130, 246, 0.2);
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        .input-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        label {
+            font-size: 0.813rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--text-muted);
+            margin-bottom: 6px;
+        }
+
+        .input-wrapper {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .currency-prefix {
+            position: absolute;
+            left: 12px;
+            color: var(--text-muted);
+            font-size: 1rem;
+            pointer-events: none;
+        }
+
+        input {
+            width: 100%;
+            background-color: var(--input-bg);
+            border: 1px solid var(--border-color);
+            color: var(--text-main);
+            padding: 12px 12px 12px 28px;
+            font-size: 1rem;
+            border-radius: 8px;
+            transition: all 0.2s ease;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: var(--accent-blue);
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.25);
+        }
+
+        /* Results Display Grid */
+        .results-box {
+            background-color: var(--input-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 20px;
+            margin-top: 24px;
+        }
+
+        .result-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 8px 0;
+            font-size: 0.938rem;
+        }
+
+        .result-row:not(:last-child) {
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .result-label {
+            color: var(--text-muted);
+        }
+
+        .result-value {
+            font-weight: 700;
+            font-size: 1.125rem;
+        }
+
+        .highlight-row {
+            padding-top: 12px;
+            margin-top: 4px;
+        }
+
+        .profit-positive {
+            color: var(--success);
+        }
+
+        .profit-negative {
+            color: var(--danger);
+        }
+
+        /* Ad Banner Slot (Exactly 728x90 ratio responsive wrapper) */
+        .ad-container {
+            width: 100%;
+            max-width: 520px;
+            margin-top: 24px;
+            text-align: center;
+        }
+
+        .ad-banner-mock {
+            background-color: var(--card-bg);
+            border: 1px dashed var(--border-color);
+            border-radius: 12px;
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 90px;
+        }
+
+        .ad-title {
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--accent-blue);
+            margin-bottom: 4px;
+        }
+
+        .ad-text {
+            font-size: 0.813rem;
+            color: var(--text-muted);
+            max-width: 380px;
+            line-height: 1.3;
+        }
+    </style>
+</head>
+<body>
+
+    <main>
+        <div class="calc-card">
+            <header>
+                <h1>Gaming Build Profit Optimizer</h1>
+                <p class="subtitle">Calculate project values, builds, and resale profit margins</p>
+                <div class="domain-badge">Active Domain: sirridzo.github.io</div>
+            </header>
+
+            <div class="form-grid">
+                <div class="input-group">
+                    <label for="baseCost">Base Scrap / Car Cost</label>
+                    <div class="input-wrapper">
+                        <span class="currency-prefix">$</span>
+                        <input type="number" id="baseCost" value="1500" min="0" oninput="runCalculations()">
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label for="partsCost">Tuning & Parts Budget</label>
+                    <div class="input-wrapper">
+                        <span class="currency-prefix">$</span>
+                        <input type="number" id="partsCost" value="800" min="0" oninput="runCalculations()">
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label for="paintCost">Bodywork & Paint Cost</label>
+                    <div class="input-wrapper">
+                        <span class="currency-prefix">$</span>
+                        <input type="number" id="paintCost" value="300" min="0" oninput="runCalculations()">
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label for="salePrice">Target Resale Price</label>
+                    <div class="input-wrapper">
+                        <span class="currency-prefix">$</span>
+                        <input type="number" id="salePrice" value="3800" min="0" oninput="runCalculations()">
+                    </div>
+                </div>
+            </div>
+
+            <div class="results-box">
+                <div class="result-row">
+                    <span class="result-label">Total Cash Invested</span>
+                    <span class="result-value" id="totalInvested">$0</span>
+                </div>
+                <div class="result-row highlight-row">
+                    <span class="result-label">Net Return / Profit</span>
+                    <span class="result-value" id="netProfit">$0</span>
+                </div>
+                <div class="result-row">
+                    <span class="result-label">Return on Investment (ROI)</span>
+                    <span class="result-value" id="roi">0%</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- AD CONTENT CONTAINER -->
+        <div class="ad-container">
+            <div class="ad-banner-mock">
+                <div class="ad-title">Sponsored Advertisement</div>
+                <p class="ad-text">Once your site is verified, swap this placeholder div with your Google AdSense responsive ad unit tag.</p>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        function runCalculations() {
+            // Get raw input values
+            const baseCost = parseFloat(document.getElementById('baseCost').value) || 0;
+            const partsCost = parseFloat(document.getElementById('partsCost').value) || 0;
+            const paintCost = parseFloat(document.getElementById('paintCost').value) || 0;
+            const salePrice = parseFloat(document.getElementById('salePrice').value) || 0;
+
+            // Math execution
+            const totalInvested = baseCost + partsCost + paintCost;
+            const netProfit = salePrice - totalInvested;
+            
+            let roi = 0;
+            if (totalInvested > 0) {
+                roi = (netProfit / totalInvested) * 100;
+            }
+
+            // Bind values to UI elements
+            document.getElementById('totalInvested').innerText = '$' + totalInvested.toLocaleString(undefined, {minimumFractionDigits: 0, maximumFractionDigits: 0});
+            
+            const netProfitEl = document.getElementById('netProfit');
+            const roiEl = document.getElementById('roi');
+
+            netProfitEl.innerText = (netProfit >= 0 ? '+' : '') + '$' + netProfit.toLocaleString(undefined, {minimumFractionDigits: 0, maximumFractionDigits: 0});
+            roiEl.innerText = (roi >= 0 ? '+' : '') + roi.toFixed(1) + '%';
+
+            // Swap colors dynamically
+            if (netProfit >= 0) {
+                netProfitEl.className = 'result-value profit-positive';
+                roiEl.className = 'result-value profit-positive';
+            } else {
+                netProfitEl.className = 'result-value profit-negative';
+                roiEl.className = 'result-value profit-negative';
+            }
+        }
+
+        // Initialize state calculations on startup
+        window.onload = runCalculations;
+    </script>
+
+</body>
+</html>
